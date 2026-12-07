@@ -142,23 +142,14 @@ public static partial class NH
     }
 
     /// <summary>
-    /// Get lowest.
+    /// Returns the lowest value that is not excluded.
     /// </summary>
-    /// <param name="excludedValues">The excluded values.</param>
-    /// <param name="list">The list.</param>
-    /// <returns>The get lowest result.</returns>
+    /// <param name="excludedValues">The values to ignore.</param>
+    /// <param name="list">The candidates; the list is not modified.</param>
+    /// <returns>The lowest allowed value, or -1 when no value is left.</returns>
     public static int GetLowest(List<int> excludedValues, List<int> list)
     {
-        list.Sort();
-        var lowestValue = list[0];
-        while (excludedValues.Contains(lowestValue))
-        {
-            list.RemoveAt(0);
-            if (list.Count > 0)
-                lowestValue = list[0];
-        }
-
-        return lowestValue;
+        return list.Where(value => !excludedValues.Contains(value)).DefaultIfEmpty(-1).Min();
     }
 
     /// <summary>

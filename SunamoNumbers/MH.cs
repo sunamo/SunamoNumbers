@@ -30,15 +30,21 @@ public class MH
     }
 
     /// <summary>
-    /// LCF.
+    /// Lowest common factor greater than 1; use <see cref="HCF"/> for the highest one.
     /// </summary>
     /// <param name="firstNumber">The first number.</param>
     /// <param name="secondNumber">The second number.</param>
-    /// <returns>The LCF result.</returns>
+    /// <returns>The lowest common factor, 1 for coprime numbers, 0 when either number is 0.</returns>
     public static int LCF(int firstNumber, int secondNumber)
     {
-        for (var divisor = 2; ; divisor++)
+        if (firstNumber == 0 || secondNumber == 0)
+            return 0;
+
+        var limit = Math.Min(Math.Abs(firstNumber), Math.Abs(secondNumber));
+        for (var divisor = 2; divisor <= limit; divisor++)
             if (firstNumber % divisor == 0 && secondNumber % divisor == 0)
                 return divisor;
+
+        return 1;
     }
 }
